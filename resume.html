@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vimanessh ES | Resume</title>
+
+  <style>
+    :root{
+      --navy:#173b6f;
+      --text:#111111;
+      --muted:#6f6f6f;
+      --line:#173b6f;
+      --page:#ffffff;
+      --screen:#f3f5f7;
+    }
+
+    *{
+      box-sizing:border-box;
+      margin:0;
+      padding:0;
+    }
+
+    html{
+      -webkit-print-color-adjust:exact;
+      print-color-adjust:exact;
+    }
+
+    body{
+      font-family: Arial, Helvetica, sans-serif;
+      background:var(--screen);
+      color:var(--text);
+      font-size:12.3px;
+      line-height:1.34;
+      padding:22px;
+    }
+
+    a{
+      color:#0000ee;
+      text-decoration:underline;
+    }
+
+    .resume-page{
+      width:794px;
+      min-height:1123px;
+      margin:0 auto;
+      background:var(--page);
+      padding:47px 52px 34px;
+      box-shadow:0 3px 18px rgba(0,0,0,.10);
+    }
+
+    .top{
+      margin-bottom:4px;
+    }
+
+    .name{
+      color:var(--navy);
+      font-size:29px;
+      line-height:1.05;
+      font-weight:700;
+      letter-spacing:-0.3px;
+      margin-bottom:7px;
+    }
+
+    .headline{
+      font-size:12px;
+      color:#555;
+      margin-bottom:3px;
+    }
+
+    .contact-line{
+      font-size:11.2px;
+      color:#555;
+      margin-bottom:2px;
+      white-space:nowrap;
+    }
+
+    .link-line{
+      font-size:11.2px;
+      margin-bottom:7px;
+    }
+
+    .section{
+      margin-top:6px;
+    }
+
+    .section-title{
+      color:var(--navy);
+      font-size:12px;
+      font-weight:700;
+      text-transform:uppercase;
+      line-height:1.15;
+      padding-bottom:2px;
+      margin-bottom:4px;
+      border-bottom:1.5px solid var(--line);
+    }
+
+    .summary{
+      font-size:12px;
+      line-height:1.38;
+      text-align:left;
+    }
+
+    .skill-row{
+      margin-bottom:1px;
+      font-size:11.7px;
+      line-height:1.34;
+    }
+
+    .skill-row strong{
+      font-weight:700;
+    }
+
+    .experience-head,
+    .project-head,
+    .education-head{
+      display:flex;
+      justify-content:space-between;
+      align-items:flex-start;
+      gap:12px;
+    }
+
+    .experience-left,
+    .project-left,
+    .education-left{
+      min-width:0;
+      flex:1;
+    }
+
+    .experience-title,
+    .project-title{
+      font-size:11.9px;
+      font-weight:700;
+      line-height:1.25;
+    }
+
+    .role{
+      font-style:italic;
+      font-weight:400;
+      margin-left:5px;
+    }
+
+    .date{
+      color:var(--muted);
+      font-size:10.8px;
+      white-space:nowrap;
+      padding-top:1px;
+    }
+
+    .tech-note{
+      color:#858585;
+      font-size:10.3px;
+      font-style:italic;
+      white-space:nowrap;
+      padding-top:1px;
+    }
+
+    ul{
+      margin:3px 0 0 20px;
+      padding:0;
+    }
+
+    li{
+      margin:0 0 1px 0;
+      padding-left:1px;
+      font-size:11.55px;
+      line-height:1.29;
+    }
+
+    .project{
+      margin-bottom:6px;
+    }
+
+    .two-col{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      column-gap:28px;
+      row-gap:2px;
+    }
+
+    .two-col ul{
+      margin-top:0;
+    }
+
+    .edu-school{
+      font-weight:700;
+      font-size:11.8px;
+    }
+
+    .edu-degree{
+      font-size:11.3px;
+      margin-top:2px;
+    }
+
+    .edu-degree em{
+      font-style:italic;
+    }
+
+    .cgpa{
+      font-size:11.2px;
+      margin-top:2px;
+    }
+
+    .languages{
+      font-size:11.5px;
+      word-spacing:7px;
+    }
+
+    .print-btn{
+      position:fixed;
+      top:16px;
+      right:16px;
+      background:var(--navy);
+      color:#fff;
+      border:0;
+      border-radius:6px;
+      padding:10px 16px;
+      font:600 13px Arial, Helvetica, sans-serif;
+      cursor:pointer;
+      box-shadow:0 4px 12px rgba(0,0,0,.18);
+      z-index:10;
+    }
+
+    .print-btn:hover{
+      filter:brightness(1.08);
+    }
+
+    @media (max-width:850px){
+      body{
+        padding:0;
+        background:#fff;
+      }
+
+      .resume-page{
+        width:100%;
+        min-height:auto;
+        padding:28px 24px;
+        box-shadow:none;
+      }
+
+      .contact-line{
+        white-space:normal;
+      }
+
+      .experience-head,
+      .project-head,
+      .education-head{
+        flex-direction:column;
+        gap:2px;
+      }
+
+      .date,
+      .tech-note{
+        white-space:normal;
+      }
+
+      .two-col{
+        grid-template-columns:1fr;
+        row-gap:3px;
+      }
+
+      .print-btn{
+        display:none;
+      }
+    }
+
+    @page{
+      size:A4;
+      margin:0;
+    }
+
+    @media print{
+      body{
+        background:#fff;
+        padding:0;
+        margin:0;
+      }
+
+      .resume-page{
+        width:210mm;
+        min-height:297mm;
+        margin:0;
+        padding:12.5mm 13.8mm 9mm;
+        box-shadow:none;
+      }
+
+      .print-btn{
+        display:none !important;
+      }
+
+      a{
+        color:#0000ee !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <button class="print-btn" type="button" onclick="window.print()">Print / Save PDF</button>
+
+  <main class="resume-page">
+    <header class="top">
+      <h1 class="name">Vimanessh ES</h1>
+      <div class="headline">UI/UX Designer&nbsp; | &nbsp;Cybersecurity Enthusiast</div>
+      <div class="contact-line">
+        Chennai, India |
+        <a href="mailto:vimanessh31@gmail.com">vimanessh31@gmail.com</a> |
+        +91 6385218882
+      </div>
+      <div class="link-line">
+        <a href="https://www.linkedin.com/in/vimanessh-k23090435" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        |
+        <a href="https://github.com/vimanessh" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </div>
+    </header>
+
+    <section class="section">
+      <h2 class="section-title">Professional Summary</h2>
+      <p class="summary">
+        Motivated <strong>UI/UX Designer and Cybersecurity Enthusiast</strong> with hands-on experience in designing intuitive digital interfaces, developing interactive prototypes, and applying user-centered design principles. Skilled in <strong>Figma, wireframing, prototyping, usability testing, responsive design, and design systems</strong>, with a strong technical foundation in web development and cybersecurity. Interested in creating secure, accessible, and user-friendly digital experiences by combining <strong>design thinking with security awareness.</strong>
+      </p>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title">Technical &amp; Design Skills</h2>
+      <div class="skill-row"><strong>UI/UX:</strong> Figma · Wireframing · Prototyping · User Flows · Usability Testing</div>
+      <div class="skill-row"><strong>UX Research:</strong> Personas · User Journeys · Competitive Analysis · Information Architecture</div>
+      <div class="skill-row"><strong>Cybersecurity:</strong> OWASP · Web Security · Kali Linux · Burp Suite · Nmap</div>
+      <div class="skill-row"><strong>Development:</strong> HTML · CSS · JavaScript · React.js · Python · SQL · MongoDB</div>
+      <div class="skill-row"><strong>Tools:</strong> Git · GitHub · Postman · VS Code · FigJam</div>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title">Professional Experience</h2>
+
+      <div class="experience-head">
+        <div class="experience-left">
+          <div class="experience-title">
+            Capnis Infotech Pvt. Ltd <span class="role">| Web Developer Intern</span>
+          </div>
+        </div>
+        <div class="date">June 2024 – July 2024</div>
+      </div>
+
+      <ul>
+        <li>Developed and integrated <strong>RESTful APIs</strong> for an EdTech web application using Laravel and MySQL, enabling seamless data exchange between frontend and backend systems.</li>
+        <li>Optimized database queries, indexing, and schema structures, achieving a <strong>30% reduction in API response time</strong> and improving application performance.</li>
+        <li>Collaborated with the development team using <strong>Git, GitHub, and Postman</strong> for version control, code review, API testing, and Agile development.</li>
+        <li>Implemented debugging and testing practices to improve <strong>application reliability, usability, and scalability</strong> while maintaining a clean and maintainable codebase.</li>
+      </ul>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title">Academic Projects</h2>
+
+      <div class="project">
+        <div class="project-head">
+          <div class="project-left">
+            <div class="project-title">Real-Time Phishing Detection Chrome Extension</div>
+          </div>
+          <div class="tech-note">Figma | UX Research | Prototyping | Security UX</div>
+        </div>
+        <ul>
+          <li>Designed a Chrome Extension that detects and predicts phishing links in real time using a trained ML model.</li>
+          <li>Built Popup UI with Chrome Extension APIs; trained model on web-cache data and suspicious link patterns for high accuracy.</li>
+        </ul>
+      </div>
+
+      <div class="project">
+        <div class="project-head">
+          <div class="project-left">
+            <div class="project-title">Secure Banking App – UI/UX Case Study</div>
+          </div>
+          <div class="tech-note">JavaScript | Python | Machine Learning | HTML | CSS | Chrome API</div>
+        </div>
+        <ul>
+          <li>Conducted competitor analysis and user research to identify usability and trust issues in banking apps, translating insights into user personas, flows, wireframes, and refined navigation patterns.</li>
+          <li>Designed secure login, biometric authentication, transaction confirmation, and suspicious-login alert flows in Figma, using usability testing and feedback to create a simple, trustworthy security experience.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title">Certifications &amp; Achievements</h2>
+      <div class="two-col">
+        <ul>
+          <li>Google UX Design / UI-UX</li>
+          <li>Crash Course on Python – Google</li>
+        </ul>
+        <ul>
+          <li>Foundations of Cybersecurity – Google</li>
+          <li>MERN Stack Development – Infoziant</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title">Key Competencies</h2>
+      <div class="two-col">
+        <ul>
+          <li>UI/UX Design &amp; Design Thinking</li>
+          <li>Wireframing &amp; Prototyping</li>
+        </ul>
+        <ul>
+          <li>Cybersecurity Fundamentals</li>
+          <li>Problem Solving &amp; Critical Thinking</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title">Education</h2>
+      <div class="education-head">
+        <div class="education-left">
+          <div class="edu-school">Kalasalingam University</div>
+          <div class="edu-degree">| &nbsp;<em>B.Tech – Computer Science Engineering (Cyber Security)</em></div>
+        </div>
+        <div class="date">2022 – 2026</div>
+      </div>
+      <div class="cgpa">CGPA: 7.12 out of 10.0</div>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title">Languages</h2>
+      <div class="languages">Tamil &nbsp; | &nbsp; English</div>
+    </section>
+  </main>
+</body>
+</html>
